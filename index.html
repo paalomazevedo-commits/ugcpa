@@ -1850,7 +1850,7 @@ let videosAtuais = [];
    quem visita o site. tiraAcento ignora acento e o "s" do final, pra
    "Experiência" e "Experiências" caírem no mesmo lugar da lista,
    não importa como o nicho foi escrito lá no painel. */
-const ORDEM_NICHOS = ["beleza", "experiencia", "moda", "tech", "marketplace"];
+const ORDEM_NICHOS = ["beleza", "experiencia", "moda", "tech", "marketplace", "gastronomia", "educacao", "casa e decoracao"];
 /* nichos que não estão nessa lista (algo novo escrito no painel) ficam
    sem tradução em inglês, mostram o texto de sempre mesmo trocando de
    idioma: não tem como adivinhar a tradução de um texto que ainda não
@@ -1860,7 +1860,10 @@ const NICHOS_EN = {
   experiencia: "Experience",
   moda: "Fashion",
   tech: "Tech",
-  marketplace: "Marketplace"
+  marketplace: "Marketplace",
+  gastronomia: "Food",
+  educacao: "Education",
+  "casa e decoracao": "Home & Decor"
 };
 function tiraAcento(t){
   return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/s$/, "");
