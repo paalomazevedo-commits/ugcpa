@@ -1156,7 +1156,7 @@ document.documentElement.classList.add('js');
    (ex.: mais vídeos gravados). Não precisa mexer em mais nada. */
 const NUMEROS = [
   { valor: 30, sufixo: "+", rotulo: { pt: "Vídeos gravados", en: "Videos recorded" } },
-  { valor: 20, sufixo: "+", rotulo: { pt: "Marcas parceiras", en: "Partner brands" } },
+  { valor: 30, sufixo: "+", rotulo: { pt: "Marcas parceiras", en: "Partner brands" } },
   { valor: 1,  sufixo: "", rotulo: { pt: "Ano de experiência", en: "Year of experience" } }
 ];
 
@@ -1230,14 +1230,6 @@ const MARCAS = [
   { nome: "Haux",            arquivo: "haux" },
   { nome: "Destra for the Nations", arquivo: "destra" }
 ];
-
-/* o número de "Marcas parceiras" na faixa de números passa a contar
-   sozinho quantas marcas tem na lista acima, em vez de precisar
-   trocar a mão toda vez que uma marca nova entra. */
-(function(){
-  var alvo = NUMEROS.filter(function(n){ return n.rotulo.pt === "Marcas parceiras"; })[0];
-  if (alvo) alvo.valor = MARCAS.length;
-})();
 
 /* --- 1b) ESPECIALIDADES DA FAIXA AZUL ---
    A faixa que desliza logo abaixo dos logos, no sentido contrário.
