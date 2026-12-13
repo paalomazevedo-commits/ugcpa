@@ -1155,7 +1155,7 @@ document.documentElement.classList.add('js');
    PRA ATUALIZAR: troque o valor quando tiver um número novo pra mostrar
    (ex.: mais vídeos gravados). Não precisa mexer em mais nada. */
 const NUMEROS = [
-  { valor: 30, sufixo: "+", rotulo: { pt: "Vídeos gravados", en: "Videos recorded" } },
+  { valor: 50, sufixo: "+", rotulo: { pt: "Vídeos gravados", en: "Videos recorded" } },
   { valor: 30, sufixo: "+", rotulo: { pt: "Marcas parceiras", en: "Partner brands" } },
   { valor: 1,  sufixo: "", rotulo: { pt: "Ano de experiência", en: "Year of experience" } }
 ];
@@ -1570,24 +1570,6 @@ function atualizaRotulosNumeros(){
   });
 }
 
-/* corrige o número certo (ex.: "Vídeos gravados") depois que os dados
-   reais chegam do banco - isso acontece depois que a faixa de números
-   já apareceu na tela pra quem entrou direto nessa parte do site, daí
-   a contagem já pode ter rodado com o número antigo. Se já rodou,
-   só troca o texto na hora, sem repetir a animação de novo. */
-function atualizaNumeroReal(rotuloPt, novoValor){
-  var indice = -1;
-  NUMEROS.forEach(function(n, i){ if (n.rotulo.pt === rotuloPt) indice = i; });
-  if (indice === -1) return;
-  NUMEROS[indice].valor = novoValor;
-  var el = document.querySelectorAll("#faixaNumeros .numero-valor")[indice];
-  if (!el) return;
-  el.dataset.ate = novoValor;
-  if (el.textContent !== "0" + (el.dataset.sufixo || "")){
-    el.textContent = novoValor + (el.dataset.sufixo || "");
-  }
-}
-
 /* efeito "caça-níquel": no começo o número troca muito rápido por
    valores aleatórios (a fase de embaralhar), depois a troca vai ficando
    mais espaçada e mais perto do valor certo, até travar nele no final -
@@ -1903,7 +1885,6 @@ function montaVideos(listaCompleta){
     return tiraAcento(v.categoria) !== tiraAcento("youtube ads") && tiraAcento(v.categoria) !== "bio";
   });
   videosAtuais = lista;
-  atualizaNumeroReal("Vídeos gravados", lista.length);
 
   if (!lista.length){
     $("#filtros").innerHTML = "";
